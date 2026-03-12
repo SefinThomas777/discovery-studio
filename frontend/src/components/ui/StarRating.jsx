@@ -4,9 +4,9 @@ export default function StarRating({ value = 0, onChange, label }) {
   const [hover, setHover] = useState(0);
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5 mt-3">
       {label && (
-        <label className="block text-sm font-medium text-gray-700">
+        <label className="block text-sm font-medium text-primary">
           {label}
         </label>
       )}
@@ -18,13 +18,13 @@ export default function StarRating({ value = 0, onChange, label }) {
             onClick={() => onChange(star)}
             onMouseEnter={() => setHover(star)}
             onMouseLeave={() => setHover(0)}
-            className="focus:outline-none"
+            className="focus:outline-none transition-transform duration-150 hover:scale-110"
           >
             <svg
-              className={`w-6 h-6 transition-colors ${
+              className={`w-7 h-7 transition-all duration-200 ${
                 star <= (hover || value)
-                  ? 'text-indigo-500'
-                  : 'text-gray-300'
+                  ? 'text-brand-500 drop-shadow-sm'
+                  : 'text-surface-200 dark:text-surface-100'
               }`}
               fill="currentColor"
               viewBox="0 0 20 20"
@@ -33,6 +33,9 @@ export default function StarRating({ value = 0, onChange, label }) {
             </svg>
           </button>
         ))}
+        {value > 0 && (
+          <span className="ml-2 text-xs font-medium text-secondary">{value}/5</span>
+        )}
       </div>
     </div>
   );

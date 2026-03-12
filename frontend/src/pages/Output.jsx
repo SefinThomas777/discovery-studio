@@ -6,6 +6,7 @@ import GenerationScreen from '../components/output/GenerationScreen';
 import DownloadPanel from '../components/output/DownloadPanel';
 import FlowchartViewer from '../components/flowchart/FlowchartViewer';
 import Button from '../components/ui/Button';
+import ThemeToggle from '../components/ui/ThemeToggle';
 
 export default function Output() {
     const sessionId = useDiscoveryStore((s) => s.sessionId);
@@ -56,28 +57,34 @@ export default function Output() {
     }, [sessionId]);
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-surface-50">
             {/* Header */}
-            <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+            <header className="glass border-b px-6 py-4 flex items-center justify-between sticky top-0 z-40">
                 <Link
                     to="/"
-                    className="text-sm text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-1"
+                    className="text-sm text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 font-semibold flex items-center gap-1.5 transition-colors"
                 >
-                    ← Back to Sessions
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    Back to Sessions
                 </Link>
-                <span className="text-xl font-bold text-indigo-600 tracking-tight">
-                    ALAIDE LLC
+                <span className="text-lg font-bold brand-text tracking-tight">
+                    ALAIDE
                 </span>
-                <div className="w-32"></div>
+                <ThemeToggle />
             </header>
 
             <div className="max-w-4xl mx-auto px-4 py-10">
                 {loading && <GenerationScreen />}
 
                 {error && !loading && (
-                    <div className="text-center py-10">
-                        <div className="inline-block bg-red-50 border border-red-200 text-red-700 rounded-xl px-8 py-6">
-                            <p className="text-sm font-medium mb-3">{error}</p>
+                    <div className="text-center py-10 animate-fade-up">
+                        <div className="inline-flex flex-col items-center gap-4 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 rounded-2xl px-10 py-8">
+                            <svg className="w-10 h-10 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                            </svg>
+                            <p className="text-sm font-medium text-red-700 dark:text-red-300">{error}</p>
                             <Button variant="danger" size="sm" onClick={fetchAll}>
                                 Retry
                             </Button>
@@ -86,7 +93,7 @@ export default function Output() {
                 )}
 
                 {!loading && !error && (
-                    <div className="space-y-10">
+                    <div className="space-y-10 animate-fade-up">
                         {/* Download Section */}
                         <DownloadPanel
                             pdfBlob={pdfBlob}
@@ -97,22 +104,26 @@ export default function Output() {
                         {/* Flowcharts Section */}
                         {allProcesses.length > 0 && (
                             <div>
-                                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                                <h3 className="text-lg font-semibold text-primary mb-4 flex items-center gap-2">
+                                    <svg className="w-5 h-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                                    </svg>
                                     Process Flowcharts
                                 </h3>
 
                                 {/* Tabs */}
-                                <div className="flex gap-1 mb-4 overflow-x-auto border-b border-gray-200">
+                                <div className="flex gap-1 mb-4 overflow-x-auto pb-px">
                                     {allProcesses.map((item, idx) => (
                                         <button
                                             key={item.process.id}
                                             onClick={() => setActiveFlowTab(idx)}
-                                            className={`px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors border-b-2 ${idx === activeFlowTab
-                                                    ? 'border-indigo-600 text-indigo-600'
-                                                    : 'border-transparent text-gray-500 hover:text-gray-700'
-                                                }`}
+                                            className={`px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-all duration-200 border-b-2 ${
+                                                idx === activeFlowTab
+                                                    ? 'border-brand-500 text-brand-600 dark:text-brand-400'
+                                                    : 'border-transparent text-tertiary hover:text-secondary'
+                                            }`}
                                         >
-                                            {item.departmentName || 'Dept'} →{' '}
+                                            {item.departmentName || 'Dept'} &rarr;{' '}
                                             {item.process.name || 'Process'}
                                         </button>
                                     ))}

@@ -16,26 +16,26 @@ export default function DownloadPanel({ pdfBlob, clientName, sessionDate }) {
     };
 
     return (
-        <div className="flex flex-col items-center">
-            <div className="w-16 h-16 mb-4 rounded-full bg-green-100 flex items-center justify-center">
+        <div className="flex flex-col items-center text-center py-6 animate-fade-up">
+            <div className="w-20 h-20 mb-5 rounded-2xl bg-green-100 dark:bg-green-900/20 border border-green-200 dark:border-green-800 flex items-center justify-center">
                 <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-8 h-8 text-green-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
+                    className="w-9 h-9 text-green-600 dark:text-green-400"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
                 >
-                    <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                    />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Report Ready</h2>
-            <p className="text-sm text-gray-500 mb-6">
-                Your discovery report has been generated successfully.
+            <h2 className="text-2xl font-bold text-primary mb-2">Report Ready</h2>
+            <p className="text-sm text-secondary mb-8 max-w-sm">
+                Your discovery report has been generated successfully. Download the PDF below.
             </p>
-            <Button variant="primary" size="lg" onClick={handleDownload}>
+            <Button variant="primary" size="lg" onClick={handleDownload} className="!px-8">
+                <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
                 Download PDF Report
             </Button>
         </div>

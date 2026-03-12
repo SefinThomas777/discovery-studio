@@ -1,3 +1,176 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-0: #ffffff;
+    --surface-50: #f8fafc;
+    --surface-100: #f1f5f9;
+    --surface-200: #e2e8f0;
+    --surface-300: #cbd5e1;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary: #94a3b8;
+    --text-inverse: #f8fafc;
+
+    --border-default: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --border-focus: #a855f7;
+
+    --ring-focus: rgba(168, 85, 247, 0.3);
+  }
+
+  .dark {
+    --surface-0: #0f172a;
+    --surface-50: #1e293b;
+    --surface-100: #334155;
+    --surface-200: #475569;
+    --surface-300: #64748b;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-tertiary: #64748b;
+    --text-inverse: #0f172a;
+
+    --border-default: #334155;
+    --border-hover: #475569;
+    --border-focus: #a855f7;
+
+    --ring-focus: rgba(168, 85, 247, 0.4);
+  }
+
+  * {
+    border-color: var(--border-default);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    color: var(--text-primary);
+    background-color: var(--surface-0);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: rgba(168, 85, 247, 0.2);
+    color: inherit;
+  }
+}
+
+@layer components {
+  .text-primary {
+    color: var(--text-primary);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  .text-tertiary {
+    color: var(--text-tertiary);
+  }
+
+  .bg-surface-0 {
+    background-color: var(--surface-0);
+  }
+  .bg-surface-50 {
+    background-color: var(--surface-50);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .dark .glass {
+    background: rgba(15, 23, 42, 0.7);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .dark .glass-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .brand-text {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 40%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl px-4 py-2.5 text-sm transition-all duration-200;
+    color: var(--text-primary);
+    background-color: var(--surface-0);
+    border: 1px solid var(--border-default);
+  }
+  .input-base:hover {
+    border-color: var(--border-hover);
+  }
+  .input-base:focus {
+    border-color: var(--border-focus);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ring-focus);
+  }
+  .input-base::placeholder {
+    color: var(--text-tertiary);
+  }
+  .dark .input-base {
+    background-color: var(--surface-50);
+  }
+}
+
+@layer utilities {
+  .animate-delay-75 {
+    animation-delay: 75ms;
+  }
+  .animate-delay-150 {
+    animation-delay: 150ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* React Flow dark mode */
+.dark .react-flow__background {
+  background-color: var(--surface-50) !important;
+}
+.dark .react-flow__minimap {
+  background-color: var(--surface-100) !important;
+}
+.dark .react-flow__controls button {
+  background-color: var(--surface-100) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-default) !important;
+}
+.dark .react-flow__controls button:hover {
+  background-color: var(--surface-200) !important;
+}

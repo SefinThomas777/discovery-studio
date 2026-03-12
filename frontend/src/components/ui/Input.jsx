@@ -2,20 +2,22 @@ import React from 'react';
 
 export default function Input({ label, error, helpText, ...rest }) {
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5 mb-4">
       {label && (
-        <label className="block text-sm font-medium text-gray-700">
+        <label className="block text-sm font-medium text-primary">
           {label}
         </label>
       )}
       <input
         {...rest}
-        className={`w-full rounded-lg border ${error ? 'border-red-500' : 'border-gray-200'} px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 ${rest.className || ''}`}
+        className={`input-base ${
+          error ? '!border-red-400 dark:!border-red-500 !shadow-none focus:!ring-red-500/20' : ''
+        } ${rest.className || ''}`}
       />
       {helpText && !error && (
-        <p className="text-xs text-gray-400">{helpText}</p>
+        <p className="text-xs text-tertiary">{helpText}</p>
       )}
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {error && <p className="text-xs text-red-500 dark:text-red-400 animate-fade-in">{error}</p>}
     </div>
   );
 }

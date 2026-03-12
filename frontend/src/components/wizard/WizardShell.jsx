@@ -47,7 +47,7 @@ export default function WizardShell({ isSaving, savedAt }) {
                 setStep(pendingStep);
                 setPendingStep(null);
                 setVisible(true);
-            }, 150);
+            }, 200);
             return () => clearTimeout(timer);
         }
     }, [pendingStep, setStep]);
@@ -76,50 +76,61 @@ export default function WizardShell({ isSaving, savedAt }) {
     const ActiveStep = stepComponents[currentStep];
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-surface-50">
             <ClientHeader isSaving={isSaving} savedAt={savedAt} />
             <div className="pt-16">
-            <div className="bg-white border-b border-gray-100">
-                <div className="max-w-5xl mx-auto">
-                    <ProgressBar currentStep={currentStep} totalSteps={7} stepNames={stepNames} />
+                <div className="bg-surface-0 border-b">
+                    <div className="max-w-5xl mx-auto">
+                        <ProgressBar currentStep={currentStep} totalSteps={7} stepNames={stepNames} />
+                    </div>
                 </div>
-            </div>
 
-            <div
-                className={`max-w-4xl mx-auto px-4 sm:px-6 py-8 transition-opacity duration-150 ${visible ? 'opacity-100' : 'opacity-0'
+                <div
+                    className={`max-w-4xl mx-auto px-4 sm:px-6 py-8 transition-all duration-200 ${
+                        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
                     }`}
-            >
-                <ActiveStep />
-            </div>
-
-            <div className="max-w-5xl mx-auto px-6 mt-8 pt-6 border-t border-gray-100 flex items-center justify-between pb-24">
-                <div>
-                    {currentStep > 0 && (
-                        <Button variant="ghost" onClick={() => goTo(currentStep - 1)}>
-                            &larr; Back
-                        </Button>
-                    )}
+                >
+                    <ActiveStep />
                 </div>
 
-                <div className="flex items-center gap-3">
-                    {currentStep < 6 && (
-                        <div className="relative group">
-                            <Button
-                                variant="primary"
-                                disabled={!canProceed()}
-                                onClick={() => goTo(currentStep + 1)}
-                            >
-                                {currentStep === 5 ? 'Complete & Review' : 'Next \u2192'}
-                            </Button>
-                            {!canProceed() && (
-                                <div className="absolute bottom-full mb-2 right-0 bg-gray-800 text-white text-xs rounded px-3 py-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                                    Please fill all required fields
+                {/* Navigation footer */}
+                <div className="max-w-4xl mx-auto px-6 pb-24">
+                    <div className="flex items-center justify-between pt-6 border-t border-surface-200 dark:border-surface-100">
+                        <div>
+                            {currentStep > 0 && (
+                                <Button variant="ghost" onClick={() => goTo(currentStep - 1)}>
+                                    <svg className="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                                    </svg>
+                                    Back
+                                </Button>
+                            )}
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            {currentStep < 6 && (
+                                <div className="relative group">
+                                    <Button
+                                        variant="primary"
+                                        disabled={!canProceed()}
+                                        onClick={() => goTo(currentStep + 1)}
+                                    >
+                                        {currentStep === 5 ? 'Complete & Review' : 'Next'}
+                                        <svg className="w-4 h-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </Button>
+                                    {!canProceed() && (
+                                        <div className="absolute bottom-full mb-2 right-0 bg-slate-900 dark:bg-slate-700 text-white text-xs rounded-lg px-3 py-2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+                                            Please fill all required fields
+                                            <div className="absolute top-full right-4 w-2 h-2 bg-slate-900 dark:bg-slate-700 rotate-45 -mt-1" />
+                                        </div>
+                                    )}
                                 </div>
                             )}
                         </div>
-                    )}
+                    </div>
                 </div>
-            </div>
             </div>
         </div>
     );

@@ -1,12 +1,26 @@
 import React from 'react';
 
 export default function ProgressBar({ currentStep, totalSteps, stepNames = [] }) {
+  const progress = ((currentStep) / (totalSteps - 1)) * 100;
+
   return (
-    <div className="py-4 px-6">
+    <div className="py-5 px-6">
       {/* Mobile view */}
-      <div className="md:hidden text-center text-sm text-gray-600 font-medium">
-        Step {currentStep + 1} of {totalSteps} &mdash;{' '}
-        {stepNames[currentStep] || ''}
+      <div className="md:hidden">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-sm font-semibold text-primary">
+            {stepNames[currentStep] || ''}
+          </span>
+          <span className="text-xs text-tertiary font-medium">
+            {currentStep + 1}/{totalSteps}
+          </span>
+        </div>
+        <div className="h-1.5 bg-surface-100 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-brand-gradient rounded-full transition-all duration-500 ease-out"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
 
       {/* Desktop view */}
@@ -15,12 +29,12 @@ export default function ProgressBar({ currentStep, totalSteps, stepNames = [] })
           <div key={i} className="flex items-center">
             <div className="flex flex-col items-center">
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border-2 transition-colors ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold border-2 transition-all duration-300 ${
                   i < currentStep
-                    ? 'bg-indigo-600 border-indigo-600 text-white'
+                    ? 'bg-brand-600 border-brand-600 text-white shadow-glow scale-100'
                     : i === currentStep
-                    ? 'bg-indigo-600 border-indigo-600 text-white'
-                    : 'bg-white border-gray-300 text-gray-400'
+                    ? 'bg-brand-gradient border-brand-500 text-white shadow-glow'
+                    : 'bg-surface-0 border-surface-200 dark:border-surface-100 text-tertiary'
                 }`}
               >
                 {i < currentStep ? (
@@ -42,21 +56,24 @@ export default function ProgressBar({ currentStep, totalSteps, stepNames = [] })
                 )}
               </div>
               <span
-                className={`mt-1 text-xs whitespace-nowrap ${
+                className={`mt-1.5 text-[11px] whitespace-nowrap font-medium transition-colors duration-200 ${
                   i <= currentStep
-                    ? 'text-indigo-600 font-semibold'
-                    : 'text-gray-400'
+                    ? 'text-brand-600 dark:text-brand-400'
+                    : 'text-tertiary'
                 }`}
               >
                 {name}
               </span>
             </div>
             {i < stepNames.length - 1 && (
-              <div
-                className={`h-0.5 w-8 lg:w-16 mx-1 ${
-                  i < currentStep ? 'bg-indigo-600' : 'bg-gray-200'
-                }`}
-              />
+              <div className="relative h-0.5 w-8 lg:w-16 mx-1.5">
+                <div className="absolute inset-0 bg-surface-200 dark:bg-surface-100 rounded-full" />
+                <div
+                  className={`absolute inset-y-0 left-0 bg-brand-gradient rounded-full transition-all duration-500 ${
+                    i < currentStep ? 'w-full' : 'w-0'
+                  }`}
+                />
+              </div>
             )}
           </div>
         ))}
