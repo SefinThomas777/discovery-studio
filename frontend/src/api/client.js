@@ -5,6 +5,39 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+// ---------------------------------------------------------------------------
+// Auth interceptor — attach JWT to every request
+// ---------------------------------------------------------------------------
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('alaide_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// ---------------------------------------------------------------------------
+// Response interceptor — redirect to login on 401
+// ---------------------------------------------------------------------------
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('alaide_token');
+      localStorage.removeItem('alaide_user');
+      // Redirect to login if not already there
+      if (window.location.pathname !== '/login' && window.location.pathname !== '/signup') {
+        window.location.href = '/login';
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+// ---------------------------------------------------------------------------
+// API functions
+// ---------------------------------------------------------------------------
+
 export async function createSession(data) {
   const response = await api.post('/api/sessions', {
     data: JSON.stringify(data),

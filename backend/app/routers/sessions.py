@@ -5,13 +5,19 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session as DBSession, select
 from app.database import get_session
 from app.models.session import Session
+from app.models.user import User
 from app.models.schemas import SessionCreate, SessionUpdate, SessionListItem, SessionDetail
+from app.auth import get_current_user
 
 router = APIRouter()
 
 
 @router.post("/sessions", response_model=SessionDetail)
-def create_session(body: SessionCreate, db: DBSession = Depends(get_session)):
+def create_session(
+    body: SessionCreate,
+    db: DBSession = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
     client_name = ""
     try:
         parsed = json.loads(body.data)
@@ -23,6 +29,7 @@ def create_session(body: SessionCreate, db: DBSession = Depends(get_session)):
         data=body.data,
         client_name=client_name,
         status="draft",
+        user_id=current_user.id,
     )
     db.add(session)
     db.commit()
@@ -37,8 +44,15 @@ def create_session(body: SessionCreate, db: DBSession = Depends(get_session)):
 
 
 @router.get("/sessions", response_model=List[SessionListItem])
-def list_sessions(db: DBSession = Depends(get_session)):
-    statement = select(Session).order_by(Session.updated_at.desc())
+def list_sessions(
+    db: DBSession = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
+    statement = (
+        select(Session)
+        .where(Session.user_id == current_user.id)
+        .order_by(Session.updated_at.desc())
+    )
     sessions = db.exec(statement).all()
     return [
         SessionListItem(
@@ -53,9 +67,13 @@ def list_sessions(db: DBSession = Depends(get_session)):
 
 
 @router.get("/sessions/{session_id}", response_model=SessionDetail)
-def get_session_by_id(session_id: str, db: DBSession = Depends(get_session)):
+def get_session_by_id(
+    session_id: str,
+    db: DBSession = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
     session = db.get(Session, session_id)
-    if not session:
+    if not session or session.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Session not found")
     return SessionDetail(
         id=session.id,
@@ -67,9 +85,14 @@ def get_session_by_id(session_id: str, db: DBSession = Depends(get_session)):
 
 
 @router.put("/sessions/{session_id}", response_model=SessionDetail)
-def update_session(session_id: str, body: SessionUpdate, db: DBSession = Depends(get_session)):
+def update_session(
+    session_id: str,
+    body: SessionUpdate,
+    db: DBSession = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
     session = db.get(Session, session_id)
-    if not session:
+    if not session or session.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Session not found")
 
     client_name = session.client_name
@@ -99,9 +122,13 @@ def update_session(session_id: str, body: SessionUpdate, db: DBSession = Depends
 
 
 @router.delete("/sessions/{session_id}")
-def delete_session(session_id: str, db: DBSession = Depends(get_session)):
+def delete_session(
+    session_id: str,
+    db: DBSession = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
     session = db.get(Session, session_id)
-    if not session:
+    if not session or session.user_id != current_user.id:
         raise HTTPException(status_code=404, detail="Session not found")
     db.delete(session)
     db.commit()

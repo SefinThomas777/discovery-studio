@@ -52,7 +52,7 @@ export default function useAutoSave() {
       } finally {
         setIsSaving(false);
       }
-    }, 2000);
+    }, 5000);
 
     return () => {
       if (timerRef.current) {

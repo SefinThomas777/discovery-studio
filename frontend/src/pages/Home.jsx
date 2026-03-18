@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import useDiscoveryStore from '../store/discoveryStore';
 import { getAllSessions, deleteSession } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import Button from '../components/ui/Button';
 import ThemeToggle from '../components/ui/ThemeToggle';
 
 export default function Home() {
     const navigate = useNavigate();
+    const { user, logout } = useAuth();
     const resetStore = useDiscoveryStore((s) => s.resetStore);
 
     const {
@@ -96,7 +98,20 @@ export default function Home() {
                         <span className="text-xl font-bold brand-text tracking-tight">ALAIDE</span>
                         <span className="text-xs font-medium text-slate-500 hidden sm:inline">Discovery Studio</span>
                     </div>
-                    <ThemeToggle />
+                    <div className="flex items-center gap-3">
+                        {user && (
+                            <span className="text-xs text-slate-400 hidden sm:inline">
+                                {user.full_name || user.email}
+                            </span>
+                        )}
+                        <ThemeToggle />
+                        <button
+                            onClick={() => { logout(); navigate('/login'); }}
+                            className="text-xs text-slate-500 hover:text-red-400 transition-colors font-medium px-2 py-1 rounded-lg hover:bg-white/5"
+                        >
+                            Sign out
+                        </button>
+                    </div>
                 </header>
 
                 {/* Hero */}

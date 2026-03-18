@@ -9,6 +9,10 @@ services:
         sync: false
       - key: DATABASE_URL
         value: sqlite:///./discovery.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
     disk:
       name: discovery-db
       mountPath: /opt/render/project/src
