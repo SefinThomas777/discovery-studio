@@ -20,26 +20,38 @@ export default function Login() {
         setLoading(true);
 
         try {
-            const res = await fetch(
-                `${import.meta.env.VITE_API_BASE_URL}/api/auth/login`,
-                {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email.trim(), password }),
-                }
-            );
+            const apiBase = import.meta.env.VITE_API_BASE_URL;
+            if (!apiBase) {
+                setError('App misconfigured: API URL not set.');
+                setLoading(false);
+                return;
+            }
 
-            const data = await res.json();
+            const res = await fetch(`${apiBase}/api/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email.trim(), password }),
+            });
+
+            let data;
+            try {
+                data = await res.json();
+            } catch {
+                setError('Unexpected server response. Please try again.');
+                setLoading(false);
+                return;
+            }
 
             if (!res.ok) {
-                setError(data.detail || 'Login failed');
+                setError(data.detail || 'Invalid email or password');
+                setLoading(false);
                 return;
             }
 
             login(data.access_token, data.user);
             navigate('/');
         } catch {
-            setError('Network error. Is the backend running?');
+            setError('Cannot reach server. Please check your connection.');
         } finally {
             setLoading(false);
         }

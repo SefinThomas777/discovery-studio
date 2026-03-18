@@ -20,12 +20,14 @@ app = FastAPI(
 )
 
 # ---------------------------------------------------------------------------
-# CORS — restricted to known frontend origin
+# CORS — restricted to known frontend origins
 # ---------------------------------------------------------------------------
-frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+# FRONTEND_URL can be a single URL or comma-separated list
+_raw_origins = os.getenv("FRONTEND_URL", "http://localhost:3000")
+allowed_origins = [u.strip() for u in _raw_origins.split(",") if u.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[frontend_url],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],

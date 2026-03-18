@@ -27,35 +27,46 @@ export default function Signup() {
         setLoading(true);
 
         try {
-            const res = await fetch(
-                `${import.meta.env.VITE_API_BASE_URL}/api/auth/signup`,
-                {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: email.trim(),
-                        password,
-                        full_name: fullName.trim(),
-                    }),
-                }
-            );
+            const apiBase = import.meta.env.VITE_API_BASE_URL;
+            if (!apiBase) {
+                setError('App misconfigured: API URL not set.');
+                setLoading(false);
+                return;
+            }
 
-            const data = await res.json();
+            const res = await fetch(`${apiBase}/api/auth/signup`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: email.trim(),
+                    password,
+                    full_name: fullName.trim(),
+                }),
+            });
+
+            let data;
+            try {
+                data = await res.json();
+            } catch {
+                setError('Unexpected server response. Please try again.');
+                setLoading(false);
+                return;
+            }
 
             if (!res.ok) {
-                // Handle Pydantic validation errors
                 if (data.detail && Array.isArray(data.detail)) {
                     setError(data.detail.map((d) => d.msg).join('. '));
                 } else {
                     setError(data.detail || 'Signup failed');
                 }
+                setLoading(false);
                 return;
             }
 
             login(data.access_token, data.user);
             navigate('/');
         } catch {
-            setError('Network error. Is the backend running?');
+            setError('Cannot reach server. Please check your connection.');
         } finally {
             setLoading(false);
         }
